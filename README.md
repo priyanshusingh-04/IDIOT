@@ -22,7 +22,6 @@ Vite writes the production site to `dist/`. The Vite config uses a relative base
 
 ## Included features
 
-- Password entrance accepts `kidooo` and `Kidooo`.
 - Warm light theme by default, with the original dark theme switch.
 - Falling flower petals on both the login screen and the unlocked birthday experience. They stay behind the content and popups and respect reduced-motion preferences.
 - Single-page birthday story flow, play corner, four-leaf clover interaction and celebration popup.
