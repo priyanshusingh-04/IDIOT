@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5efe6" />
+  <meta name="description" content="A small birthday world, made with care for Kidooo." />
+  <title>Happy Birthday, Kidooo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+  <!-- Matching botanical corner artwork used throughout the finalized design. -->
+
+  <main class="site-shell">
+    <img class="corner-floral corner-floral--top" src="floral-top.png" alt="" aria-hidden="true" />
+    <img class="corner-floral corner-floral--bottom" src="floral-bottom.png" alt="" aria-hidden="true" />
+
+    <!-- PASSWORD ENTRANCE -->
+    <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+      <div class="falling-petals falling-petals--login" id="fallingPetals" aria-hidden="true"></div>
+      <button class="theme-toggle login-theme-toggle" id="loginThemeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2.1M12 19.9V22M4.93 4.93l1.48 1.48m11.18 11.18 1.48 1.48M2 12h2.1m15.8 0H22M4.93 19.07l1.48-1.48M17.59 6.41l1.48-1.48"/></svg>
+        <span>Light</span>
+      </button>
+      <div class="login-card">
+        <div class="login-rule" aria-hidden="true"><span></span></div>
+        <h1 id="loginTitle">Happy Birthday</h1>
+        <div class="ornament-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        <form id="loginForm" autocomplete="off" novalidate>
+          <label class="sr-only" for="passwordInput">Password</label>
+          <div class="password-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+            <input id="passwordInput" type="password" placeholder="Enter the Password..." aria-describedby="passwordHint passwordError" required />
+            <button class="visibility-toggle" type="button" id="togglePassword" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4 20 20"/></svg>
+            </button>
+          </div>
+          <p class="password-hint" id="passwordHint"><span>Hint:</span> It's one of the your names my lips once shaped for you.</p>
+          <p class="form-error" id="passwordError" role="alert" aria-live="polite"></p>
+          <button class="primary-button login-button" type="submit">Enter <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MAIN WEBSITE: one continuous birthday experience -->
+    <section class="app-screen flow-screen" id="appScreen" hidden>
+      <div class="falling-petals falling-petals--app" id="appFallingPetals" aria-hidden="true"></div>
+      <header class="flow-header">
+        <a class="flow-brand" href="#birthdayHome" aria-label="Back to the birthday beginning">
+          <span class="flow-brand-mark">K.</span>
+          <span><strong>Kidooo's Birthday</strong><small>A little world, made just for you.</small></span>
+        </a>
+        <nav class="flow-nav" aria-label="Page sections">
+          <a href="#playCorner">Play corner</a>
+          <a href="#wishMachine">Birthday wishes</a>
+          <a href="#yourInbox">Your inbox</a>
+        </nav>
+        <div class="header-controls">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2.1M12 19.9V22M4.93 4.93l1.48 1.48m11.18 11.18 1.48 1.48M2 12h2.1m15.8 0H22M4.93 19.07l1.48-1.48M17.59 6.41l1.48-1.48"/></svg>
+            <span>Light</span>
+          </button>
+          <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music" title="Play background music">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span class="music-toggle-label" id="musicToggleLabel">Music off</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="flow-content">
+        <!-- HERO -->
+        <section class="birthday-hero" id="birthdayHome" aria-labelledby="heroTitle">
+          <div class="hero-flower hero-flower--left" aria-hidden="true">✿</div>
+          <div class="hero-flower hero-flower--right" aria-hidden="true">✿</div>
+          <p class="eyebrow"><span></span> THE DAY HAS FINALLY ARRIVED <span></span></p>
+          <h1 id="heroTitle">Happy Birthday,<br><em>Aiooo!</em></h1>
+          <p class="hero-copy">Another year of stories, quiet victories, and all the worlds still waiting to be explored.</p>
+          <p class="hero-whisper">Let's Start</p>
+          <a class="scroll-cue" href="#starterPack" aria-label="Scroll to your birthday starter pack">↓</a>
+        </section>
+
+        <!-- STARTER PACK -->
+        <section class="starter-section" id="starterPack" aria-labelledby="starterTitle">
+          <div class="section-heading-flow">
+            <p class="eyebrow">A VERY IMPORTANT BIRTHDAY CHECKLIST</p>
+            <h2 id="starterTitle">Your birthday starter pack</h2>
+            <p>May the essentials never be in short supply.</p>
+          </div>
+          <div class="starter-grid">
+            <article class="starter-item starter-item--warm">
+              <span class="starter-symbol" aria-hidden="true">✧</span>
+              <div><h3>Good chaos</h3><p>Here's to beautiful messes, spontaneous adventures, and the kind of chaos that makes the best memories. ✨</p></div>
+            </article>
+            <article class="starter-item starter-item--rose">
+              <span class="starter-symbol" aria-hidden="true">♡</span>
+              <div><h3>Great stories</h3><p>One more chapter, a little wiser, a little softer, and still becoming. ✨</p></div>
+            </article>
+            <article class="starter-item starter-item--moss">
+              <span class="starter-symbol" aria-hidden="true">✦</span>
+              <div><h3>New chapters</h3><p>Here's to new chapters, unfamiliar places, beautiful discoveries, quiet growth, and little moments that make life worth living. May the road ahead be kinder and brighter. ✨</p></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PLAY CORNER -->
+        <section class="play-section" id="playCorner" aria-labelledby="playTitle">
+          <div class="section-heading-flow section-heading-flow--left">
+            <p class="eyebrow">LESS SCROLLING, MORE PLAYING</p>
+            <h2 id="playTitle">Kidooo's play corner</h2>
+            <p>A tiny corner for a little fun before the rest of the surprises.</p>
+          </div>
+
+          <div class="play-grid">
+            <article class="play-card trivia-card" aria-labelledby="triviaTitle">
+              <div class="play-card-top">
+                <div class="play-icon play-icon--rose" aria-hidden="true">✧</div>
+                <div class="play-card-title"><span>GAME 01</span><h3 id="triviaTitle">A little you trivia</h3></div>
+                <span class="play-number">01</span>
+              </div>
+              <p class="trivia-question">What would Kidooo choose for a perfect day?</p>
+              <div class="trivia-options" id="triviaOptions" role="group" aria-label="Choose your answer">
+                <button type="button" class="trivia-option" data-correct="true"><span class="option-dot"></span><span>Inside the fictional world, daydreaming, playing ML!!</span></button>
+                <button type="button" class="trivia-option" data-correct="false"><span class="option-dot"></span><span>Studying 24 hours straight!!</span></button>
+                <button type="button" class="trivia-option" data-correct="false"><span class="option-dot"></span><span>Going to a world without Chicken!!</span></button>
+              </div>
+              <p class="trivia-feedback" id="triviaFeedback" aria-live="polite">Choose the answer that feels most like you.</p>
+              <button class="text-button trivia-reset" id="triviaReset" type="button" hidden>Try again</button>
+            </article>
+
+            <article class="play-card clover-card" aria-labelledby="cloverTitle">
+              <div class="play-card-top">
+                <div class="play-icon play-icon--moss" aria-hidden="true">✿</div>
+                <div class="play-card-title"><span>GAME 02</span><h3 id="cloverTitle">Four-leaf clover</h3></div>
+                <span class="play-number">02</span>
+              </div>
+              <p class="clover-card-copy">A little birthday luck. Click each clover leaf and watch each leaf turn green.</p>
+              <div class="clover-interaction" id="cloverInteraction">
+                <div class="clover-frame">
+                  <div class="clover-artwork" role="group" aria-label="Four-leaf clover. Select each leaf to complete the birthday wish.">
+                    <img class="clover-art" src="./clover-base.png" alt="A softly muted four-leaf clover" />
+                    <div class="clover-color-layers" aria-hidden="true">
+                      <img class="clover-leaf-color clover-leaf-color--0" data-layer="0" src="./clover-leaf-0.png" alt="" />
+                      <img class="clover-leaf-color clover-leaf-color--1" data-layer="1" src="./clover-leaf-1.png" alt="" />
+                      <img class="clover-leaf-color clover-leaf-color--2" data-layer="2" src="./clover-leaf-2.png" alt="" />
+                      <img class="clover-leaf-color clover-leaf-color--3" data-layer="3" src="./clover-leaf-3.png" alt="" />
+                    </div>
+                    <svg class="clover-hotspots" viewBox="0 0 295 350" preserveAspectRatio="none" aria-label="Select each clover leaf" role="group">
+                      <path class="clover-hotspot" data-leaf="0" pathLength="1000" role="button" tabindex="0" aria-label="Upper left clover leaf" aria-pressed="false" d="M 62.25,9.25 L 52.25,21.75 L 48.25,32 L 47.75,53 L 33,54.5 L 27.25,60 L 22.5,57.75 L 9,68.5 L 3.75,79.25 L 0,81.25 L 0,112.75 L 2,113 L 8.75,127 L 17,135.5 L 25.5,140.5 L 27.5,137.75 L 32.25,138.75 L 33,141.25 L 29.75,142.75 L 40.25,147.25 L 55.5,150.75 L 64.25,150.75 L 65.5,148.75 L 70.5,150.75 L 147.25,150.75 L 147.75,55.75 L 147.25,52.5 L 145.5,56 L 143.25,54 L 140.5,40.25 L 131.75,20.75 L 121.75,9.5 L 110.5,1.5 L 80,0 Z" />
+                      <path class="clover-hotspot" data-leaf="1" pathLength="1000" role="button" tabindex="0" aria-label="Upper right clover leaf" aria-pressed="false" d="M 169.25,8.5 L 157.25,21.5 L 148,44.25 L 147,150.25 L 246.75,150.25 L 262.75,145 L 273.5,138.75 L 274,137.25 L 269.75,136.25 L 271.5,132.75 L 275.75,136 L 282.75,131.25 L 287.5,125.75 L 294.75,108.5 L 294.75,87 L 291.5,77.5 L 283,67.5 L 273.75,60 L 262.5,56.25 L 241.75,57.25 L 242.5,41.25 L 239.75,29 L 230.5,14 L 218,4.5 L 208.25,0 L 192,0 L 176.75,4 Z" />
+                      <path class="clover-hotspot" data-leaf="2" pathLength="1000" role="button" tabindex="0" aria-label="Lower left clover leaf" aria-pressed="false" d="M 16.75,164.25 L 4.25,176.75 L 1.25,188 L 3,191.25 L 0,192 L 0,201.75 L 2,202.5 L 2,206.25 L 0,207 L 0,216.5 L 4,226 L 7.75,228.5 L 12.25,236 L 25.25,244.25 L 47.5,248.25 L 47.75,263 L 50,271 L 67,292 L 80.25,298.5 L 92.75,301 L 102.75,300 L 119.5,291.75 L 128,282.5 L 135,270.25 L 142.5,244.5 L 143.75,247.5 L 147.75,249.25 L 147.75,151.5 L 44,151.75 L 30.5,155.75 Z" />
+                      <path class="clover-hotspot" data-leaf="3" pathLength="1000" role="button" tabindex="0" aria-label="Lower right clover leaf" aria-pressed="false" d="M 147,151.5 L 147,249.25 L 149,258.25 L 153,264.5 L 153,270.25 L 158,273.5 L 155.25,283.5 L 158.25,282 L 174.75,296 L 193,301.5 L 215,298.75 L 229.5,286 L 235,278.5 L 239.25,264.75 L 240,251.5 L 263.25,250.25 L 264.5,245.75 L 271.75,247.5 L 278.5,243.5 L 287.25,234.5 L 294.5,224 L 294.75,190 L 283.75,176.25 L 266.25,163.5 L 237.5,154.5 L 236.25,157 L 233.5,157 L 232.25,153 L 235.75,151 L 225.5,151 L 223.25,153 L 217.5,153 L 215.25,151 Z" />
+                    </svg>
+                  </div>
+                </div>
+                <p class="clover-instruction" id="cloverInstruction">A little birthday luck. Click each clover leaf and watch each leaf turn green. <span aria-hidden="true">✦</span></p>
+                <div class="clover-progress" id="cloverProgress" aria-label="0 of 4 leaves completed">
+                  <span></span><span></span><span></span><span></span>
+                  <b id="cloverCount">0/4</b>
+                </div>
+                <p class="clover-luck-note">✦ Four leaves, four times the luck ✦</p>
+                <button class="text-button reset-clover" id="resetClover" type="button" hidden>Start again</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- WISH GENERATOR -->
+        <section class="wish-machine-section" id="wishMachine" aria-labelledby="wishesTitle">
+          <div class="wish-machine-flower" aria-hidden="true">✿</div>
+          <div class="section-heading-flow">
+            <p class="eyebrow">✧ THE BIRTHDAY WISH MACHINE ✧</p>
+            <h2 id="wishesTitle">143 Birthday Wishes for You</h2>
+          </div>
+          <div class="wish-card" aria-live="polite" aria-atomic="true">
+            <div class="paper-corner paper-corner--tl" aria-hidden="true"></div>
+            <div class="paper-corner paper-corner--tr" aria-hidden="true"></div>
+            <div class="paper-corner paper-corner--bl" aria-hidden="true"></div>
+            <div class="paper-corner paper-corner--br" aria-hidden="true"></div>
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p id="wishText">May every new book you pick up feel like a door opening into somewhere extraordinary.</p>
+            <span class="quote-mark quote-mark--end" aria-hidden="true">”</span>
+          </div>
+          <button class="primary-button shuffle-button" id="shuffleWish" type="button"><span aria-hidden="true">⤨</span> Shuffle</button>
+          <p class="wish-footnote">A little reminder that good things are still finding their way to you.</p>
+        </section>
+
+        <!-- YOUR INBOX / LETTER -->
+        <section class="inbox-section" id="yourInbox" aria-labelledby="inboxTitle">
+          <div class="inbox-heading">
+            <div class="inbox-heading-icon" aria-hidden="true">✉</div>
+            <div>
+              <p class="eyebrow"></p>
+              <h2 id="inboxTitle">Your inbox</h2>
+              <p>A birthday message, written with care.</p>
+            </div>
+            <span class="inbox-badge"><i></i> 1 new message</span>
+          </div>
+          <div class="inbox-message">
+            <button class="inbox-envelope-thumb envelope" id="envelope" type="button" aria-label="Open the sealed letter">
+              <img class="envelope-cover-art" src="./envelope-antique.png" alt="An antique parchment envelope sealed with burgundy wax" />
+              <span class="envelope-art-shine" aria-hidden="true"></span>
+            </button>
+            <div class="inbox-message-copy">
+              <h3>A letter for Kidooo</h3>
+              <p>From: Someone wishing you well</p>
+              <em>Contains a few truths, an apology, and a whole lot of care...</em>
+            </div>
+            <button class="inbox-open-button" id="openLetter" type="button" aria-label="Open your birthday letter">→</button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="flow-footer"><span>Made with care for Kidooo</span><i aria-hidden="true">✦</i><span>Stay curious. Keep growing.</span></footer>
+    </section>
+  </main>
+
+  <!-- Birthday celebration: a soft, joyful interlude after all four clover leaves are selected. -->
+  <div class="clover-celebration-overlay" id="cloverComplete" hidden role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+    <div class="celebration-backdrop"></div>
+    <div class="celebration-effects" aria-hidden="true">
+      <span class="celebration-balloon celebration-balloon--rose"></span>
+      <span class="celebration-balloon celebration-balloon--lilac"></span>
+      <span class="celebration-balloon celebration-balloon--sage"></span>
+      <span class="celebration-balloon celebration-balloon--gold"></span>
+      <span class="celebration-popper celebration-popper--left">🎉</span>
+      <span class="celebration-popper celebration-popper--right">🎊</span>
+    </div>
+    <div class="celebration-confetti" id="confettiField" aria-hidden="true"></div>
+    <section class="celebration-modal" aria-live="polite">
+      <button class="celebration-close" id="closeCelebration" type="button" aria-label="Close celebration">×</button>
+      <div class="celebration-emoji-row" aria-hidden="true"><span>🥳</span><span>🎈</span><span>🎉</span><span>🎈</span><span>🥳</span></div>
+        <p class="celebration-eyebrow">FOUR LEAVES. A WHOLE LOT OF LUCK.</p>
+        <h2 id="celebrationTitle">You did it, Kidooo!</h2>
+        <p class="celebration-description">The clover is complete. Birthday luck and party mode: activated.</p>
+        <p class="celebration-blessing">It's your day!! May God blast you with lots of blessings.</p>
+        <div class="wish-candle-scene" aria-hidden="true">
+          <span class="wish-candle-flame"></span>
+          <span class="wish-candle-stick"></span>
+          <span class="wish-candle-wick"></span>
+          <span class="wish-candle-base"></span>
+        </div>
+        <h3 class="celebration-wish-title">Make a wish!</h3>
+        <p class="celebration-wish-copy">Close your eyes, think of something wonderful, and make it count.</p>
+        <button class="celebration-action" id="celebrationMakeWish" type="button">I've made my wish <span aria-hidden="true">✧</span></button>
+      <div class="wish-sent-state" id="wishSentState" hidden>
+        <div class="wish-sent-sparkle" aria-hidden="true">✨</div>
+        <p class="wish-sent-copy">Wish sent into the universe. Now let's see this year make it happen!</p>
+        <button class="celebration-action" id="celebrationBackButton" type="button">Back to the birthday page</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Royal letter reader: envelope opens, parchment rises and unfolds, then the letter is revealed. -->
+  <div class="reader-overlay" id="readerOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-backdrop"></div>
+    <div class="reader-window">
+      <div class="reader-toolbar">
+        <span class="reader-label">A letter for you</span>
+        <button class="reader-close" id="closeReader" type="button"><span aria-hidden="true">×</span> Close letter</button>
+      </div>
+      <div class="letter-opening-stage" id="letterOpeningStage" aria-hidden="true">
+        <div class="letter-opening-art">
+          <img class="letter-opening-cover" src="./envelope-antique.png" alt="A closed antique parchment envelope with a burgundy wax seal" />
+          <span class="letter-opening-cover-glow" aria-hidden="true"></span>
+        </div>
+        <p class="letter-opening-caption">A few words I've been holding for too long…</p>
+      </div>
+      <article class="letter-paper" id="letterPaper" hidden>
+        <div class="paper-ribbon" aria-hidden="true"></div>
+        <img class="paper-floral-image paper-floral-image--top" src="./floral-top.png" alt="" aria-hidden="true" />
+        <img class="paper-floral-image paper-floral-image--bottom" src="./floral-bottom.png" alt="" aria-hidden="true" />
+        <div class="letter-content" id="letterContent">
+          <h2 id="readerTitle">To Kidooo,</h2>
+          <!-- The full, original letter is inserted here by script.js. -->
+        </div>
+        <div class="letter-end-mark" aria-hidden="true">✦</div>
+      </article>
+    </div>
+  </div>
+
+  <audio id="backgroundAudio" src="background-music.mp3" preload="none" loop></audio>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
