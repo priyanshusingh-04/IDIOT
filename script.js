@@ -182,9 +182,8 @@ if ("IntersectionObserver" in window) {
   flowSections.forEach((section) => sectionObserver.observe(section));
 }
 
-// Four-leaf clover interaction — each leaf is an independent SVG hit area.
+// Six-leaf clover interaction — each leaf is an independent SVG group.
 const cloverLeaves = [...document.querySelectorAll(".clover-hotspot")];
-const cloverColorLayers = [...document.querySelectorAll(".clover-leaf-color")];
 const progressDots = [...document.querySelectorAll("#cloverProgress span")];
 const cloverProgress = document.getElementById("cloverProgress");
 const cloverCount = document.getElementById("cloverCount");
@@ -207,15 +206,15 @@ function updateCloverProgress() {
   progressDots.forEach((dot, index) => {
     dot.classList.toggle("is-filled", selectedLeaves.has(index));
   });
-  cloverCount.textContent = `${count}/4`;
-  cloverProgress.setAttribute("aria-label", `${count} of 4 leaves completed`);
+  cloverCount.textContent = `${count}/6`;
+  cloverProgress.setAttribute("aria-label", `${count} of 6 leaves completed`);
 
   if (count === 0) {
     cloverInstruction.textContent = "A little birthday luck. Click each clover leaf and watch each leaf turn green.";
-  } else if (count < 4) {
-    cloverInstruction.textContent = `${count} of 4 wishes made. Keep going.`;
+  } else if (count < 6) {
+    cloverInstruction.textContent = `${count} of 6 wishes made. Keep going.`;
   } else {
-    cloverInstruction.textContent = "All four wishes are yours.";
+    cloverInstruction.textContent = "All six wishes are yours.";
   }
 }
 
@@ -300,10 +299,9 @@ function selectLeaf(leaf) {
   selectedLeaves.add(index);
   leaf.classList.add("is-filled");
   leaf.setAttribute("aria-pressed", "true");
-  cloverColorLayers[index]?.classList.add("is-visible");
   updateCloverProgress();
 
-  if (selectedLeaves.size === 4) {
+  if (selectedLeaves.size === 6) {
     cloverInteraction.classList.add("is-blooming");
     resetCloverButton.hidden = false;
     if (completionTimer) window.clearTimeout(completionTimer);
@@ -330,7 +328,6 @@ resetCloverButton.addEventListener("click", () => {
     leaf.classList.remove("is-filled");
     leaf.setAttribute("aria-pressed", "false");
   });
-  cloverColorLayers.forEach((layer) => layer.classList.remove("is-visible"));
   cloverInteraction.classList.remove("is-blooming");
   resetCloverButton.hidden = true;
   updateCloverProgress();

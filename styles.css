@@ -3353,3 +3353,136 @@ html[data-theme="light"] .letter-opening-caption { color: #806d5c !important; }
     clip-path: none !important;
   }
 }
+
+
+/* SIX-LEAF CLOVER — six independent botanical leaves, tuned for both themes. */
+.clover-frame {
+  aspect-ratio: 440 / 500;
+}
+.six-leaf-clover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translateZ(0);
+}
+.clover-stem {
+  fill: none;
+  stroke: url(#sixLeafStem);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.2));
+  pointer-events: none;
+}
+.clover-stem-highlight {
+  fill: none;
+  stroke: rgba(225,211,151,.32);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.six-leaf-clover .clover-hotspot {
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.six-leaf-clover .clover-hotspot use {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.six-leaf-clover .leaf-muted {
+  fill: url(#sixLeafMuted);
+  stroke: rgba(70,88,59,.56);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: opacity .7s ease, filter .7s ease;
+}
+.six-leaf-clover .leaf-color {
+  fill: url(#sixLeafGreen);
+  stroke: rgba(87,133,62,.62);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity .82s cubic-bezier(.18,.78,.18,1);
+}
+.six-leaf-clover .leaf-vein {
+  fill: none;
+  pointer-events: none;
+  stroke: rgba(222,230,195,.62);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .58;
+  vector-effect: non-scaling-stroke;
+  transition: stroke .65s ease, opacity .65s ease;
+}
+.six-leaf-clover .leaf-outline {
+  fill: none;
+  stroke: #e6c77b;
+  pointer-events: none;
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1), opacity .25s ease;
+}
+.six-leaf-clover .clover-heart {
+  fill: #627b4e;
+  stroke: #c6ad70;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.six-leaf-clover .clover-hotspot:hover:not(.is-filled) .leaf-muted {
+  filter: brightness(1.08) saturate(1.08);
+}
+.six-leaf-clover .clover-hotspot:focus-visible .leaf-outline {
+  opacity: .9;
+  stroke-dashoffset: 0;
+}
+.six-leaf-clover .clover-hotspot.is-filled .leaf-color {
+  opacity: 1;
+  animation: six-leaf-magic .92s cubic-bezier(.16,.78,.2,1) both;
+}
+.six-leaf-clover .clover-hotspot.is-filled .leaf-outline {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 3px rgba(232,199,123,.78)) drop-shadow(0 0 8px rgba(112,177,82,.34));
+}
+.six-leaf-clover .clover-hotspot.is-filled .leaf-vein {
+  stroke: rgba(233,244,211,.78);
+  opacity: .78;
+}
+@keyframes six-leaf-magic {
+  0% { opacity: .08; filter: brightness(1.7) saturate(.55) drop-shadow(0 0 14px rgba(231,199,123,.8)); }
+  55% { opacity: .88; filter: brightness(1.2) saturate(1.18) drop-shadow(0 0 10px rgba(231,199,123,.5)); }
+  100% { opacity: 1; filter: brightness(1) saturate(1.08); }
+}
+.clover-progress { gap: 9px; }
+.clover-progress span { width: 7px; height: 7px; }
+html[data-theme="light"] .six-leaf-clover .leaf-muted {
+  stroke: rgba(108,119,88,.52);
+}
+html[data-theme="light"] .six-leaf-clover .leaf-vein {
+  stroke: rgba(236,241,218,.74);
+}
+html[data-theme="dark"] .six-leaf-clover .leaf-muted {
+  stroke: rgba(69,82,60,.72);
+}
+@media (prefers-reduced-motion: reduce) {
+  .six-leaf-clover .leaf-color,
+  .six-leaf-clover .leaf-outline,
+  .six-leaf-clover .leaf-vein {
+    transition: none !important;
+    animation: none !important;
+  }
+  .six-leaf-clover .clover-hotspot.is-filled .leaf-color { opacity: 1; }
+  .six-leaf-clover .clover-hotspot.is-filled .leaf-outline { opacity: 1; stroke-dashoffset: 0; }
+}
